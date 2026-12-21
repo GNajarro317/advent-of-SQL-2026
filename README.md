@@ -1,7 +1,7 @@
 # Advent of SQL 2026
  
 ## Date created
-Date project was created: 12-01-2026 | Date README file was last updated: 12-18-2026
+Date project was created: 12-01-2026 | Date README file was last updated: 12-21-2026
  
 ## Project Title
 Advent of SQL 2026
@@ -11,7 +11,7 @@ This project works through the Advent of SQL 2026 challenges, a daily set of SQL
  
 The challenges run on Turso (SQLite), so the solutions use SQLite syntax and functions like `date()`, `time()`, and `strftime()`.
  
-This repo includes solutions for Days 1 through 16, with each day saved in its own file.
+This repo includes solutions for Days 1 through 21, with each day saved in its own file.
  
 The days included are:
  
@@ -31,13 +31,18 @@ The days included are:
 * Day 14 - Which Terminal?: joining overnight entries to terminals to see where they were typed
 * Day 15 - Cookie Fuel: daily cookie totals with a 3-day moving average using ROWS BETWEEN
 * Day 16 - Night Swipes: counting distinct nights each elf swiped in to the Logistics Bay overnight
+* Day 17 - Every Single Time: relational division, keeping only elves whose count of distinct nights matches the total number of edit nights from a subquery
+* Day 18 - Caught in the Act: joining each fake entry to every earlier door swipe and using ROW_NUMBER to find each elf's latest swipe at that moment
+* Day 19 - A Heavy Sleigh: building a recorded and a true version of the nice list, totaling wished toy weight for each, and stacking them with UNION ALL
+* Day 20 - Seven Reindeer: filtering reindeer with an IN subquery to total the capacity of the ones still flying
+* Day 21 - Racing the Sun: grouping nice children on the true list by UTC offset to count children and total toy weight for the delivery route
  
 The challenge requirements and source data are provided by Advent of SQL. The SQL solutions in this repository are my own.
  
 ## Files
  
 * `problem.md` - data tables, challenge scenarios, tags, and tasks for each day
-* `advent_of_sql_2026_day01.sql` through `advent_of_sql_2026_day16.sql` - one solution file per day
+* `advent_of_sql_2026_day01.sql` through `advent_of_sql_2026_day21.sql` - one solution file per day
  
 ## Key Takeaways
 These problems reinforced:
@@ -49,12 +54,17 @@ These problems reinforced:
 * Range joins, matching a timestamp to a start and end date
 * CTEs for breaking a problem into steps
 * CASE WHEN for labeling and conditional counting
-* UNION ALL for combining lists of IDs
+* UNION ALL for combining lists of IDs and stacking summary rows
 * Recursive CTEs (WITH RECURSIVE) for walking a hierarchy
 * Extracting dates and times from timestamps with `date()`, `time()`, and `strftime()`
 * Counting distinct days with COUNT(DISTINCT ...)
 * Casting to REAL to avoid integer division when calculating rates
 * Window functions (AVG OVER with ROWS BETWEEN) for moving averages
+* Window functions (ROW_NUMBER) for finding the latest row before a point in time
+* Relational division with HAVING COUNT = subquery
+* Filtering with IN subqueries
+* Excluding a set of rows with NOT (...)
  
 ## Data Source
-Advent of SQL, 2026 series: https://visualeaf.com/advent-of-sql/ 
+[Advent of SQL 2026](https://visualeaf.com/advent-of-sql/)
+ 
